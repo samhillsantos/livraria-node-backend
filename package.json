@@ -1,0 +1,22 @@
+{
+  "name": "livraria-node-backend",
+  "version": "1.0.0",
+  "description": "API REST de livraria em Node.js puro, sem framework, com autenticação JWT e PostgreSQL.",
+  "license": "ISC",
+  "author": "Samuel Victor",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test"
+  },
+
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "dotenv": "^18.0.10",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  }
+}
