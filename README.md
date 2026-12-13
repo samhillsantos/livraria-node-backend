@@ -10,6 +10,7 @@ API REST de livraria em Node.js puro, sem framework, com autenticação JWT e Po
 - Argon2
 - dotenv
 - Zod
+- Neondb
 
 ## Estrutura do projeto
 
@@ -20,6 +21,9 @@ livraria-node-backend/
 ├── .gitignore
 ├── package.json
 ├── README.md
-├── src/
-│   └── index.js
-└── tests/
+├── server/
+│   └── server.js
+└── src/
+    ├── index.js
+    └── database/
+        └── database.js
