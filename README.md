@@ -4,12 +4,13 @@ API REST de livraria em Node.js puro, sem framework, com autenticação JWT e Po
 
 ## Tecnologias
 
+- Node.js
 - JWT (JSON Web Token) (planejado)
 - Argon2 (planejado)
-- Zod (planejado)
 - dotenv
-- Zod
+- Zod (planejado)
 - Neondb
+- PostgreSQL
 
 ## Estrutura do projeto
 
@@ -52,6 +53,18 @@ Instale as dependências do projeto:
 ```bash
 npm install
 ```
+
+## Banco de dados
+
+O arquivo `src/database/schema.sql` contém a definição das tabelas:
+
+- `autores`
+- `categorias`
+- `livros`
+
+As tabelas possuem chaves primárias e campos de data de criação e atualização. A tabela `livros` possui relacionamentos com `autores` e `categorias`.
+
+O schema foi executado manualmente no Neon.
 
 ## Execução
 
