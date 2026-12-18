@@ -4,10 +4,9 @@ API REST de livraria em Node.js puro, sem framework, com autenticação JWT e Po
 
 ## Tecnologias
 
-- Node.js
-- PostgreSQL
-- JWT (JSON Web Token)
-- Argon2
+- JWT (JSON Web Token) (planejado)
+- Argon2 (planejado)
+- Zod (planejado)
 - dotenv
 - Zod
 - Neondb
@@ -26,8 +25,11 @@ livraria-node-backend/
 │   └── server.js
 ├── src/
 │   ├── index.js
-│   └── database/
-│       └── database.js
+│   ├── database/
+│   │   ├── database.js
+│   │   └── schema.sql
+│   └── models/
+│       └── autores.js
 └── tests/
 ```
 
