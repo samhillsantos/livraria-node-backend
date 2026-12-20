@@ -28,6 +28,7 @@ livraria-node-backend/
 │   ├── index.js
 │   ├── database/
 │   │   ├── database.js
+│   │   ├── init.js
 │   │   └── schema.sql
 │   └── models/
 │       └── autores.js
@@ -64,9 +65,15 @@ O arquivo `src/database/schema.sql` contém a definição das tabelas:
 
 As tabelas possuem chaves primárias e campos de data de criação e atualização. A tabela `livros` possui relacionamentos com `autores` e `categorias`.
 
-O schema foi executado manualmente no Neon.
+O schema é aplicado automaticamente no banco por meio do script `src/database/init.js` (`npm run db:init`), que também é executado antes da inicialização do servidor em `npm run dev`.
 
 ## Execução
+
+Para aplicar o schema no banco de dados manualmente:
+
+```bash
+npm run db:init
+```
 
 Para iniciar o servidor:
 
@@ -74,7 +81,7 @@ Para iniciar o servidor:
 npm start
 ```
 
-Para iniciar em modo de desenvolvimento, com reinicialização automática ao detectar alterações:
+Para iniciar em modo de desenvolvimento (aplica o schema uma vez via `db:init` e inicia o servidor com reinicialização automática ao detectar alterações):
 
 ```bash
 npm run dev

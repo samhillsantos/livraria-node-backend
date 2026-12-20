@@ -2,9 +2,22 @@ import pg from 'pg';
 
 const { Pool } = pg;
 
-export const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
-});
+function montarConfigBanco(urlString) {
+    if (!urlString) return {};
+    try {
+        const url = new URL(urlString);
+        if (url.searchParams.get('sslmode') === 'require') {
+            url.searchParams.set('sslmode', 'verify-full');
+            console.warn('Aviso: DATABASE_URL usa sslmode=require; aplicando sslmode=verify-full por segurança.');
+            return { connectionString: url.toString() };
+        }
+    } catch {
+        return { connectionString: urlString };
+    }
+    return { connectionString: urlString };
+}
+
+export const pool = new Pool(montarConfigBanco(process.env.DATABASE_URL));
 
 pool.on('error', (error) => {
     console.error('Erro em conexão ociosa do banco:', error.message);
